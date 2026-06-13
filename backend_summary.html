@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Backend Summary — Hostel Marketplace</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  --bg: #FAFBFC;
+  --white: #FFFFFF;
+  --border: #E8ECF0;
+  --text: #1A1F2E;
+  --muted: #6B7694;
+  --green: #00B87A;
+  --blue: #2563EB;
+  --purple: #7C3AED;
+  --orange: #EA580C;
+  --red: #DC2626;
+  --yellow: #D97706;
+  --green-light: #F0FDF4;
+  --blue-light: #EFF6FF;
+  --purple-light: #F5F3FF;
+  --orange-light: #FFF7ED;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  padding: 40px 24px 80px;
+  line-height: 1.6;
+}
+
+.page { max-width: 860px; margin: 0 auto; }
+
+/* HEADER */
+.header {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px 40px;
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #00B87A, #2563EB, #7C3AED);
+}
+
+.header-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.header-sub {
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.meta-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.meta-pill span { color: var(--muted); }
+
+/* STATS */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* SECTIONS */
+.section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-icon {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.section-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+/* TECH STACK GRID */
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+}
+
+.tech-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.tech-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.tech-role {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.tech-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  margin-top: 6px;
+}
+
+/* API TABLE */
+.api-group { margin-bottom: 20px; }
+
+.api-group:last-child { margin-bottom: 0; }
+
+.api-group-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+
+.api-list { display: flex; flex-direction: column; gap: 6px; }
+
+.api-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.method {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  min-width: 48px;
+  text-align: center;
+}
+
+.GET    { background: #F0FDF4; color: #16A34A; border: 1px solid #BBF7D0; }
+.POST   { background: #EFF6FF; color: #2563EB; border: 1px solid #BFDBFE; }
+.PATCH  { background: #FFF7ED; color: #EA580C; border: 1px solid #FED7AA; }
+.DELETE { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; }
+
+.api-path {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+  flex-shrink: 0;
+  min-width: 240px;
+}
+
+.api-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.auth-icon {
+  font-size: 11px;
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--yellow);
+}
+
+/* FEATURE LIST */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.feature-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.feature-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.feature-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.feature-desc {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* SECURITY LIST */
+.security-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.security-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.security-item::before {
+  content: '✓';
+  color: var(--green);
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* DB TABLE */
+.db-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.db-table th {
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.db-table td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.db-table tr:last-child td { border-bottom: none; }
+
+.db-table td:first-child {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--blue);
+}
+
+/* COLOR HELPERS */
+.green { color: var(--green); }
+.blue  { color: var(--blue); }
+.purple { color: var(--purple); }
+.orange { color: var(--orange); }
+.red { color: var(--red); }
+
+.bg-green { background: var(--green-light); border-color: #BBF7D0 !important; }
+.bg-blue  { background: var(--blue-light);  border-color: #BFDBFE !important; }
+.bg-purple{ background: var(--purple-light);border-color: #DDD6FE !important; }
+.bg-orange{ background: var(--orange-light);border-color: #FED7AA !important; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-label">Technical Summary — Backend</div>
+    <h1>Kenyan University Hostel Marketplace</h1>
+    <p class="header-sub">RESTful API backend powering the house-hunting platform for Kenyan university students</p>
+    <div class="meta-row">
+      <div class="meta-pill">🏗️ <span>Framework:</span> FastAPI (Python)</div>
+      <div class="meta-pill">🗄️ <span>Database:</span> PostgreSQL on Supabase</div>
+      <div class="meta-pill">🔐 <span>Auth:</span> Phone OTP + JWT</div>
+      <div class="meta-pill">📡 <span>Version:</span> v1.1.0</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--blue)">45+</div>
+      <div class="stat-label">API Endpoints</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--green)">14</div>
+      <div class="stat-label">Database Tables</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--purple)">8</div>
+      <div class="stat-label">External Services</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--orange)">3</div>
+      <div class="stat-label">User Roles</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--red)">24hr</div>
+      <div class="stat-label">Escrow Window</div>
+    </div>
+  </div>
+
+  <!-- TECH STACK -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#EFF6FF">⚙️</div>
+      <div>
+        <div class="section-title">Technology Stack</div>
+        <div class="section-sub">Core frameworks and infrastructure</div>
+      </div>
+    </div>
+    <div class="tech-grid">
+
+      <div class="tech-card bg-blue">
+        <div class="tech-name">FastAPI</div>
+        <div class="tech-role">Main backend framework. Async Python, auto-generates Swagger API docs at /docs</div>
+        <div class="tech-badge" style="background:#BFDBFE;color:#1D4ED8">Backend</div>
+      </div>
+
+      <div class="tech-card bg-blue">
+        <div class="tech-name">PostgreSQL — Supabase</div>
+        <div class="tech-role">Primary relational database. Hosted on Supabase cloud with automatic backups</div>
+        <div class="tech-badge" style="background:#BFDBFE;color:#1D4ED8">Database</div>
+      </div>
+
+      <div class="tech-card bg-green">
+        <div class="tech-name">Redis</div>
+        <div class="tech-role">In-memory cache for search results (5min TTL) and OTP storage (5min TTL). Prevents unnecessary DB hits</div>
+        <div class="tech-badge" style="background:#BBF7D0;color:#15803D">Caching</div>
+      </div>
+
+      <div class="tech-card bg-purple">
+        <div class="tech-name">Celery</div>
+        <div class="tech-role">Background job queue for time-sensitive tasks: 24hr escrow release, auto-cancel unpaid bookings, referral reward payments</div>
+        <div class="tech-badge" style="background:#DDD6FE;color:#6D28D9">Task Queue</div>
+      </div>
+
+      <div class="tech-card bg-green">
+        <div class="tech-name">SQLAlchemy 2.0</div>
+        <div class="tech-role">Async ORM for all database operations. Alembic handles schema migrations and version control</div>
+        <div class="tech-badge" style="background:#BBF7D0;color:#15803D">ORM</div>
+      </div>
+
+      <div class="tech-card bg-orange">
+        <div class="tech-name">Pydantic v2</div>
+        <div class="tech-role">Request/response validation and serialization. All API inputs are strictly validated before processing</div>
+        <div class="tech-badge" style="background:#FED7AA;color:#C2410C">Validation</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EXTERNAL SERVICES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#FFF7ED">🔌</div>
+      <div>
+        <div class="section-title">External Services & Integrations</div>
+        <div class="section-sub">Third-party APIs the backend connects to</div>
+      </div>
+    </div>
+    <div class="tech-grid">
+
+      <div class="tech-card bg-green">
+        <div class="tech-name">M-Pesa Daraja API</div>
+        <div class="tech-role">
+          Full Safaricom Daraja integration:<br>
+          • STK Push — prompts user M-Pesa PIN<br>
+          • B2C — sends money to user M-Pesa<br>
+          • Escrow — holds funds until move-in confirmed<br>
+          • Callback — validates payments automatically
+        </div>
+        <div class="tech-badge" style="background:#BBF7D0;color:#15803D">Payments</div>
+      </div>
+
+      <div class="tech-card bg-blue">
+        <div class="tech-name">Africa's Talking</div>
+        <div class="tech-role">
+          SMS notifications to Kenyan phone numbers:<br>
+          • OTP delivery for login<br>
+          • Booking confirmation alerts<br>
+          • Payment received alerts<br>
+          • Verification approved/rejected
+        </div>
+        <div class="tech-badge" style="background:#BFDBFE;color:#1D4ED8">SMS</div>
+      </div>
+
+      <div class="tech-card bg-orange">
+        <div class="tech-name">Cloudinary</div>
+        <div class="tech-role">
+          Cloud image storage and optimization:<br>
+          • Listing photos (up to 10 per listing)<br>
+          • User avatar uploads<br>
+          • ID verification documents<br>
+          • Auto-compression and CDN delivery
+        </div>
+        <div class="tech-badge" style="background:#FED7AA;color:#C2410C">Media</div>
+      </div>
+
+      <div class="tech-card bg-green">
+        <div class="tech-name">Google Maps API</div>
+        <div class="tech-role">
+          Walking route from campus gate to listing:<br>
+          • Real distance in metres<br>
+          • Walking time estimate<br>
+          • Encoded polyline for blue-line map display<br>
+          • Turn-by-turn directions
+        </div>
+        <div class="tech-badge" style="background:#BBF7D0;color:#15803D">Maps</div>
+      </div>
+
+      <div class="tech-card bg-purple">
+        <div class="tech-name">Sentry</div>
+        <div class="tech-role">Real-time error monitoring in production. Every unhandled exception is captured with full stack trace and context</div>
+        <div class="tech-badge" style="background:#DDD6FE;color:#6D28D9">Monitoring</div>
+      </div>
+
+      <div class="tech-card" style="border-color:var(--border)">
+        <div class="tech-name">JWT (python-jose)</div>
+        <div class="tech-role">Stateless authentication tokens. Access token (15 min) + Refresh token (7 days), signed with HS256</div>
+        <div class="tech-badge" style="background:#F3F4F6;color:#374151">Auth</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DATABASE TABLES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#F0FDF4">🗄️</div>
+      <div>
+        <div class="section-title">Database Schema</div>
+        <div class="section-sub">14 tables in PostgreSQL</div>
+      </div>
+    </div>
+    <table class="db-table">
+      <thead>
+        <tr>
+          <th>Table</th>
+          <th>Purpose</th>
+          <th>Key Fields</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>users</td><td>All platform accounts — students, hosts, admins</td><td>phone, active_role, is_verified, is_admin</td></tr>
+        <tr><td>universities</td><td>Kenyan university list with gate GPS coordinates</td><td>name, short_code, gate_lat, gate_lng</td></tr>
+        <tr><td>listings</td><td>House/room posts with location, price, amenities</td><td>poster_role, university_id, distance_category, is_featured</td></tr>
+        <tr><td>listing_images</td><td>Photos attached to a listing (max 10)</td><td>listing_id, url, display_order</td></tr>
+        <tr><td>bookings</td><td>Reservation records with status lifecycle</td><td>status, check_in, check_out, total_amount</td></tr>
+        <tr><td>payments</td><td>M-Pesa transaction tracking</td><td>mpesa_transaction_id, status, checkout_request_id</td></tr>
+        <tr><td>reviews</td><td>Blind mutual rating — hidden until both parties submit</td><td>rating, is_visible, reviewer_id, reviewee_id</td></tr>
+        <tr><td>verification_requests</td><td>ID document submissions for trust badges</td><td>type, document_url, status, reviewed_by</td></tr>
+        <tr><td>notifications</td><td>In-app alerts for all platform events</td><td>title, body, type, is_read</td></tr>
+        <tr><td>disputes</td><td>Conflict resolution between guests and hosts</td><td>reason, status, resolution_notes</td></tr>
+        <tr><td>access_passes</td><td>Freemium unlock records — paid search access</td><td>pass_type, expires_at, university_id</td></tr>
+        <tr><td>referral_rewards</td><td>KES 500 bonuses for moving tenants</td><td>mover_user_id, status, paid_at</td></tr>
+        <tr><td>listing_packages</td><td>Landlord/caretaker advertising subscriptions</td><td>package_type, listings_allowed, valid_until</td></tr>
+        <tr><td>listing_reports</td><td>Fraud flags — 3 reports auto-suspends a listing</td><td>reason, status, reported_by</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- API ENDPOINTS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#EFF6FF">📡</div>
+      <div>
+        <div class="section-title">API Endpoints</div>
+        <div class="section-sub">All routes under /api/v1 · 🔒 = requires authentication · 🛡️ = admin only</div>
+      </div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title">Authentication</div>
+      <div class="api-list">
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/auth/send-otp</span><span class="api-desc">Send 6-digit OTP to phone via SMS</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/auth/verify-otp</span><span class="api-desc">Verify OTP → returns JWT access + refresh tokens</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/auth/refresh</span><span class="api-desc">Exchange refresh token for new access token</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/auth/logout</span><span class="api-desc">Invalidate session</span></div>
+      </div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title">Users & Roles</div>
+      <div class="api-list">
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/users/me</span><span class="api-desc">🔒 Get current user profile</span></div>
+        <div class="api-row"><span class="method PATCH">PATCH</span><span class="api-path">/users/me</span><span class="api-desc">🔒 Update name, FCM push token</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/users/me/switch-role</span><span class="api-desc">🔒 Toggle between guest and host mode</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/users/me/avatar</span><span class="api-desc">🔒 Upload profile photo to Cloudinary</span></div>
+      </div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title">Universities</div>
+      <div class="api-list">
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/universities</span><span class="api-desc">List all universities with gate GPS coordinates</span></div>
+      </div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title">Listings & Search</div>
+      <div class="api-list">
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/listings</span><span class="api-desc">Search with filters. Freemium: 5 free, rest locked. Shows total count.</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/listings</span><span class="api-desc">🔒 Host creates listing (landlord, caretaker, or moving tenant)</span></div>
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/listings/{id}</span><span class="api-desc">Get single listing with full details</span></div>
+        <div class="api-row"><span class="method PATCH">PATCH</span><span class="api-path">/listings/{id}</span><span class="api-desc">🔒 Update listing (owner only)</span></div>
+        <div class="api-row"><span class="method DELETE">DELETE</span><span class="api-path">/listings/{id}</span><span class="api-desc">🔒 Remove listing (owner only)</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/listings/{id}/images</span><span class="api-desc">🔒 Upload listing photos to Cloudinary</span></div>
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/listings/{id}/availability</span><span class="api-desc">Get blocked/booked date ranges</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/listings/{id}/report</span><span class="api-desc">🔒 Flag listing as fraudulent. 3 reports = auto-suspend</span></div>
+      </div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title">Maps & Location</div>
+      <div class="api-list">
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/maps/listings/{id}/route</span><span class="api-desc">Walking route + polyline from campus gate to listing. Used to draw blue line on map.</span></div>
+      </div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title">Bookings</div>
+      <div class="api-list">
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/bookings</span><span class="api-desc">🔒 Create booking (triggers double-booking lock)</span></div>
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/bookings/my</span><span class="api-desc">🔒 List all my bookings</span></div>
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/bookings/{id}</span><span class="api-desc">🔒 Get single booking details</span></div>
+        <div class="api-row"><span class="method PATCH">PATCH</span><span class="api-path">/bookings/{id}/cancel</span><span class="api-desc">🔒 Cancel unpaid booking</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/bookings/{id}/confirm-movein</span><span class="api-desc">🔒 Student confirms arrival — starts 24hr escrow countdown</span></div>
+      </div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title">Payments & M-Pesa Escrow</div>
+      <div class="api-list">
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/payments/initiate</span><span class="api-desc">🔒 Trigger M-Pesa STK Push to user's phone</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/payments/mpesa/callback</span><span class="api-desc">Safaricom callback — confirms/fails payment automatically</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/payments/mpesa/b2c/result</span><span class="api-desc">Safaricom B2C result — payout + refund confirmation</span></div>
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/payments/{booking_id}</span><span class="api-desc">🔒 Check payment status for a booking</span></div>
+      </div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title">Access Passes (Freemium)</div>
+      <div class="api-list">
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/access/prices</span><span class="api-desc">List available pass types and prices (KES 50/150/400)</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/access/buy</span><span class="api-desc">🔒 Buy access pass via M-Pesa STK Push</span></div>
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/access/my-passes</span><span class="api-desc">🔒 List active unexpired access passes</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/access/mpesa/callback</span><span class="api-desc">Activates access pass after payment confirmation</span></div>
+      </div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title">Verifications</div>
+      <div class="api-list">
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/verifications/upload</span><span class="api-desc">🔒 Upload National ID or Student ID document</span></div>
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/verifications/status</span><span class="api-desc">🔒 Check my verification status</span></div>
+      </div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title">Reviews (Blind System)</div>
+      <div class="api-list">
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/reviews/{booking_id}</span><span class="api-desc">🔒 Submit review — hidden until both parties submit</span></div>
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/reviews/listing/{id}</span><span class="api-desc">Get visible reviews + average rating for a listing</span></div>
+      </div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title">Notifications</div>
+      <div class="api-list">
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/notifications</span><span class="api-desc">🔒 List my in-app notifications</span></div>
+        <div class="api-row"><span class="method PATCH">PATCH</span><span class="api-path">/notifications/{id}/read</span><span class="api-desc">🔒 Mark notification as read</span></div>
+        <div class="api-row"><span class="method PATCH">PATCH</span><span class="api-path">/notifications/read-all</span><span class="api-desc">🔒 Mark all notifications as read</span></div>
+      </div>
+    </div>
+
+    <div class="api-group">
+      <div class="api-group-title">Admin Panel</div>
+      <div class="api-list">
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/admin/verifications</span><span class="api-desc">🛡️ Queue of pending ID documents to review</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/admin/verifications/{id}/action</span><span class="api-desc">🛡️ Approve or reject an ID submission</span></div>
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/admin/listings</span><span class="api-desc">🛡️ View all listings including unapproved</span></div>
+        <div class="api-row"><span class="method PATCH">PATCH</span><span class="api-path">/admin/listings/{id}/approve</span><span class="api-desc">🛡️ Approve listing — makes it live in search</span></div>
+        <div class="api-row"><span class="method PATCH">PATCH</span><span class="api-path">/admin/listings/{id}/suspend</span><span class="api-desc">🛡️ Suspend a listing from the platform</span></div>
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/admin/disputes</span><span class="api-desc">🛡️ View all open disputes</span></div>
+        <div class="api-row"><span class="method POST">POST</span><span class="api-path">/admin/disputes/{id}/refund</span><span class="api-desc">🛡️ Issue full refund to student via B2C</span></div>
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/admin/reports</span><span class="api-desc">🛡️ View fraud reports from users</span></div>
+        <div class="api-row"><span class="method GET">GET</span><span class="api-path">/admin/analytics</span><span class="api-desc">🛡️ Platform stats: users, bookings, revenue</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- KEY FEATURES -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#F5F3FF">✨</div>
+      <div>
+        <div class="section-title">Key Platform Features</div>
+        <div class="section-sub">Business logic implemented in the backend</div>
+      </div>
+    </div>
+    <div class="feature-grid">
+
+      <div class="feature-item">
+        <div class="feature-icon">🔒</div>
+        <div>
+          <div class="feature-title">Freemium Paywall</div>
+          <div class="feature-desc">First 5 listings free. Full access via M-Pesa pass: KES 50 (24hr), KES 150 (weekly), KES 400 (monthly)</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">💰</div>
+        <div>
+          <div class="feature-title">M-Pesa Escrow</div>
+          <div class="feature-desc">Student payment held on platform. Released to host 24hrs after confirmed move-in. Full refund on dispute.</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🗺️</div>
+        <div>
+          <div class="feature-title">Campus-Based Search</div>
+          <div class="feature-desc">Search by university. Filter by walking distance, 1 matatu stage, or 2+ stages from campus gate.</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">📍</div>
+        <div>
+          <div class="feature-title">Google Maps Route</div>
+          <div class="feature-desc">Real walking directions + encoded polyline from campus gate to listing. Frontend draws the blue line.</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🏠</div>
+        <div>
+          <div class="feature-title">Moving Tenant Listings</div>
+          <div class="feature-desc">Current tenants post vacating houses. They earn KES 500 referral bonus when someone moves in.</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🛡️</div>
+        <div>
+          <div class="feature-title">Double-Booking Prevention</div>
+          <div class="feature-desc">Database-level row locking (SELECT FOR UPDATE) ensures two students cannot book the same room simultaneously.</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🕶️</div>
+        <div>
+          <div class="feature-title">Blind Review System</div>
+          <div class="feature-desc">Both guest and host submit ratings independently. Reviews only revealed when both have submitted — prevents retaliation.</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">✅</div>
+        <div>
+          <div class="feature-title">Identity Verification</div>
+          <div class="feature-desc">Hosts upload National ID. Students upload School ID. Admin approves before listing goes live.</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">🚩</div>
+        <div>
+          <div class="feature-title">Fraud Auto-Detection</div>
+          <div class="feature-desc">Users flag suspicious listings. 3 unique reports from different users auto-suspends the listing pending review.</div>
+        </div>
+      </div>
+
+      <div class="feature-item">
+        <div class="feature-icon">⏰</div>
+        <div>
+          <div class="feature-title">Automated Tasks</div>
+          <div class="feature-desc">Celery handles: 24hr escrow release, 30min auto-cancel of unpaid bookings, KES 500 referral reward payments.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECURITY -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#FEF2F2">🔐</div>
+      <div>
+        <div class="section-title">Security Measures</div>
+        <div class="section-sub">Protection layers implemented across the API</div>
+      </div>
+    </div>
+    <div class="security-list">
+      <div class="security-item">Phone OTP authentication — no passwords to leak or crack</div>
+      <div class="security-item">JWT access tokens expire in 15 minutes — minimises exposure window</div>
+      <div class="security-item">Rate limiting on all auth and payment endpoints — prevents brute force and abuse</div>
+      <div class="security-item">Safaricom IP whitelist validation on M-Pesa callbacks — rejects fake payment confirmations</div>
+      <div class="security-item">Idempotent payment processing — duplicate Daraja callbacks never double-credit</div>
+      <div class="security-item">CORS restricted to frontend domain only — blocks unauthorised browser requests</div>
+      <div class="security-item">Ownership checks on all write operations — users can only modify their own resources</div>
+      <div class="security-item">Role-based access control — guest, host, and admin routes are strictly separated</div>
+      <div class="security-item">All inputs validated through Pydantic schemas before reaching business logic</div>
+      <div class="security-item">Database-level concurrency control (SELECT FOR UPDATE) on booking creation</div>
+    </div>
+  </div>
+
+  <!-- MONETISATION -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background:#F0FDF4">💵</div>
+      <div>
+        <div class="section-title">Revenue Streams</div>
+        <div class="section-sub">How the platform makes money</div>
+      </div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🎫</div>
+        <div>
+          <div class="feature-title">Student Access Passes</div>
+          <div class="feature-desc">KES 50 / KES 150 / KES 400 to unlock full listing details and contacts</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📢</div>
+        <div>
+          <div class="feature-title">Landlord Listing Packages</div>
+          <div class="feature-desc">KES 500/month (Standard) or KES 1,500/month (Premium) for featured placement</div>
+        </div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">✂️</div>
+        <div>
+          <div class="feature-title">Booking Commission</div>
+          <div class="feature-desc">5% platform fee on every confirmed booking, deducted from escrow before payout</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
